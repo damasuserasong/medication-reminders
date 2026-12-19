@@ -21,7 +21,6 @@ urlpatterns = [
     # Auth endpoints
     path('api/auth/', include('apps.users.urls')),
 
-    # Resource endpoints (auto-registered by blacksmith make:resource)
+    # Resource endpoints 
     path('api/courses/', include('apps.courses.urls')),
-    # blacksmith:urls
 ]

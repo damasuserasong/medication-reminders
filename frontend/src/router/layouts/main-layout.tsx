@@ -25,7 +25,7 @@ export function MainLayout() {
             py="8"
           >
             <Text textStyle="sm" color="fg.muted">
-              &copy; {new Date().getFullYear()} {SITE.name}
+              &copy; {new Date().getFullYear()} {SITE.company}. All rights reserved.
             </Text>
             <FooterLinks />
           </Stack>

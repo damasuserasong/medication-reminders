@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 72 72">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <style>
-    path { fill: #0D0D0D; }
-    @media (prefers-color-scheme: dark) { path { fill: #FAFAF8; } }
+    .bg { fill: #0D0D0D; }
+    .fg { stroke: #FAFAF8; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #FAFAF8; }
+      .fg { stroke: #0D0D0D; }
+    }
   </style>
-  <path d="M20 14 H80 Q86 14 86 20 V80 Q86 86 80 86 H20 Q14 86 14 80 V20 Q14 14 20 14 Z M50 32 L72 54 L72 68 L58 68 L36 46 L36 32 Z" fill-rule="evenodd"/>
+  <rect class="bg" x="6" y="6" width="52" height="52" rx="14" />
+  <circle class="fg" cx="32" cy="32" r="15" stroke-width="4" />
+  <path class="fg" d="M32 23V32L38 36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
