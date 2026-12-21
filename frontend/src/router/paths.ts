@@ -13,6 +13,7 @@ export enum Path {
   ForgotPassword = '/forgot-password',
   ResetPassword = '/reset-password/:token',
   Dashboard = '/dashboard',
+  Schedule = '/schedule',
   Account = '/account',
   Terms = '/terms',
   Privacy = '/privacy',

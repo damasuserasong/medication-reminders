@@ -1,8 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { AUTH_EXPIRED_EVENT, refreshAccessToken } from '@/api/client'
-import { clearTokens, getAccessToken } from '@/api/token-storage'
-import { parseApiError } from '@/shared/utils/api-error'
-import { API_URL } from '@/shared/utils/api-url'
+import { authedFetch } from '@/api/authed-fetch'
+import { SCHEDULE_QUERY_KEY } from '@/api/hooks/use-schedule'
 
 export interface Course {
   id: string
@@ -34,45 +32,6 @@ interface PaginatedCourses {
 
 export const COURSES_QUERY_KEY = ['courses'] as const
 
-async function authedFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const send = () =>
-    fetch(`${API_URL}${path}`, {
-      ...options,
-      credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(getAccessToken() ? { Authorization: `Bearer ${getAccessToken()}` } : {}),
-        ...(options.headers || {}),
-      },
-    })
-
-  let response = await send()
-  if (response.status === 401) {
-    const renewed = await refreshAccessToken()
-    if (renewed) {
-      response = await send()
-    } else {
-      clearTokens()
-      window.dispatchEvent(new CustomEvent(AUTH_EXPIRED_EVENT))
-    }
-  }
-
-  if (response.status === 204) {
-    return undefined as T
-  }
-
-  const data = await response.json().catch(() => null)
-  if (!response.ok) {
-    const parsed = parseApiError({ status: response.status, error: data })
-    const fieldMessages = Object.entries(parsed.fieldErrors)
-      .map(([field, msgs]) => `${field}: ${msgs.join(', ')}`)
-      .join('. ')
-    throw new Error(fieldMessages ? `${parsed.message} ${fieldMessages}` : parsed.message)
-  }
-
-  return data as T
-}
-
 export function useCourses() {
   return useQuery({
     queryKey: COURSES_QUERY_KEY,
@@ -93,6 +52,7 @@ export function useCreateCourse() {
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: COURSES_QUERY_KEY })
+      queryClient.invalidateQueries({ queryKey: SCHEDULE_QUERY_KEY })
     },
   })
 }
@@ -107,6 +67,7 @@ export function useUpdateCourse() {
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: COURSES_QUERY_KEY })
+      queryClient.invalidateQueries({ queryKey: SCHEDULE_QUERY_KEY })
     },
   })
 }
@@ -120,6 +81,7 @@ export function useDeleteCourse() {
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: COURSES_QUERY_KEY })
+      queryClient.invalidateQueries({ queryKey: SCHEDULE_QUERY_KEY })
     },
   })
 }

@@ -14,6 +14,7 @@ import { RouteErrorBoundary } from '@/router/error-boundary'
 import NotFoundPage from '@/shared/components/not-found-page'
 import { homeRoutes } from '@/pages/home'
 import { dashboardRoutes } from '@/pages/dashboard'
+import { scheduleRoutes } from '@/pages/schedule'
 import { accountRoutes } from '@/pages/account'
 import { legalRoutes } from '@/pages/legal'
 import { supportRoutes } from '@/pages/support'
@@ -34,6 +35,7 @@ const publicRoutes: RouteObject[] = [
  */
 const privateRoutes: RouteObject[] = [
   ...dashboardRoutes,
+  ...scheduleRoutes,
   ...accountRoutes,
 ]
 

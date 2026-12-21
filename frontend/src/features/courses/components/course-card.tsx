@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Badge, Button, Card, HStack, Stack, Text } from '@chakra-ui/react'
-import { Calendar, Clock, Pencil, Trash2 } from 'lucide-react'
+import { Calendar, CalendarClock, Clock, Pencil, Trash2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import type { Course } from '@/api/hooks/use-courses'
+import { Path } from '@/router/paths'
 
 interface CourseCardProps {
   course: Course
@@ -26,6 +28,15 @@ export function CourseCard({ course, deleting = false, onEdit, onDelete }: Cours
   const dateRange = course.end_date
     ? `${formatDate(course.start_date)} – ${formatDate(course.end_date)}`
     : `From ${formatDate(course.start_date)} · Ongoing`
+
+  const scheduleParams = new URLSearchParams({
+    course: course.id,
+    start: course.start_date,
+  })
+  if (course.end_date) {
+    scheduleParams.set('end', course.end_date)
+  }
+  const scheduleHref = `${Path.Schedule}?${scheduleParams.toString()}`
 
   return (
     <Card.Root>
@@ -95,6 +106,15 @@ export function CourseCard({ course, deleting = false, onEdit, onDelete }: Cours
               {course.notes}
             </Text>
           )}
+
+          <HStack pt="1">
+            <Button asChild size="xs" variant="subtle">
+              <Link to={scheduleHref}>
+                <CalendarClock size={14} />
+                View dose plan
+              </Link>
+            </Button>
+          </HStack>
         </Stack>
       </Card.Body>
     </Card.Root>

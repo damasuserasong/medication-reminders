@@ -50,3 +50,28 @@ class CourseSerializer(serializers.ModelSerializer):
                 {'end_date': 'Last day cannot be before the first day.'}
             )
         return attrs
+
+
+class ScheduledDoseSerializer(serializers.Serializer):
+    """Read-only projection of a single scheduled dose in the user's time zone."""
+
+    course_id = serializers.UUIDField()
+    medicine_name = serializers.CharField()
+    dose_amount = serializers.CharField()
+    notes = serializers.CharField()
+    local_date = serializers.DateField()
+    scheduled_time = serializers.CharField()
+    local_time = serializers.CharField()
+    scheduled_at_utc = serializers.DateTimeField()
+    dst_adjustment = serializers.ChoiceField(
+        choices=['none', 'shifted_forward', 'ambiguous_first_occurrence']
+    )
+
+
+class CourseScheduleResponseSerializer(serializers.Serializer):
+    """Read-only schedule response for a date range in the user's time zone."""
+
+    timezone = serializers.CharField()
+    start_date = serializers.DateField()
+    end_date = serializers.DateField()
+    doses = ScheduledDoseSerializer(many=True)

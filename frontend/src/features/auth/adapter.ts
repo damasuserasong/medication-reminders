@@ -179,6 +179,7 @@ export function createAuthAdapter(): AuthAdapter {
           body: JSON.stringify(patch),
         })
         const user = toAuthUser(data)
+        queryClient.invalidateQueries({ queryKey: ['schedule'] })
         notifyListeners(user)
         return { success: true, user }
       } catch (error: unknown) {

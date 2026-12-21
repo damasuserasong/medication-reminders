@@ -25,6 +25,16 @@ export function SiteHeader() {
           <BrandLogo />
 
           <HStack gap="2">
+            {isAuthenticated && (
+              <HStack gap="1" display={{ base: 'none', sm: 'flex' }} mr="2">
+                <Button asChild variant="ghost" size="sm">
+                  <Link to={Path.Dashboard}>Courses</Link>
+                </Button>
+                <Button asChild variant="ghost" size="sm">
+                  <Link to={Path.Schedule}>Dose plan</Link>
+                </Button>
+              </HStack>
+            )}
             <ColorModeButton />
             {isAuthenticated ? (
               <UserMenu />

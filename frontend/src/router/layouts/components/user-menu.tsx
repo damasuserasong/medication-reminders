@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { Avatar, Box, Menu, Portal, Text } from '@chakra-ui/react'
-import { LogOut, Settings, User } from 'lucide-react'
+import { CalendarClock, LogOut, Settings, User } from 'lucide-react'
 import { useAuth } from '@/features/auth/hooks/use-auth'
 import { displayName } from '@/features/auth/utils/display-name'
 import { Path } from '@/router/paths'
@@ -36,6 +36,10 @@ export function UserMenu() {
             <Menu.Item value="profile" onClick={() => navigate(Path.Account)}>
               <User size={16} />
               Account & time zone
+            </Menu.Item>
+            <Menu.Item value="schedule" onClick={() => navigate(Path.Schedule)}>
+              <CalendarClock size={16} />
+              Dose plan
             </Menu.Item>
             <Menu.Item value="settings" onClick={() => navigate(Path.Dashboard)}>
               <Settings size={16} />
